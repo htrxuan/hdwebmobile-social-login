@@ -12,7 +12,7 @@ HDWebmobile Social Login adds a "Continue with Google" button to your WooCommerc
 
 ## Why this plugin exists
 
-A competing WooCommerce social-login plugin had a critical authentication-bypass vulnerability (CVE-2026-8457, CVSS 9.8): its "Sign in with Apple" handler read the email address out of the identity token and logged the visitor straight in as the matching WordPress account -- without ever verifying the token's digital signature against Apple's public keys. An attacker could hand-craft a token claiming to be any email address, including an administrator's, and be logged in with zero credentials and zero existing access. This plugin closes that entire vulnerability class by construction:
+The critical risk in social-login plugins is an authentication bypass: reading the email address out of an identity token and logging the visitor in as the matching WordPress account without verifying the token's digital signature against the provider's public keys. An attacker could hand-craft a token claiming to be any email address, including an administrator's, and be logged in with zero credentials. This plugin closes that entire vulnerability class by construction:
 
 * Every Google identity token is cryptographically verified against Google's own, currently-published public keys (fetched live from Google's own JWKS endpoint, never hardcoded or stale) before a single claim inside it is trusted -- the exact check the vulnerable plugin skipped.
 * Algorithm, issuer, audience (this site's own Client ID), expiry, and Google's own "email verified" flag are all independently checked. Any single failure rejects the token completely.

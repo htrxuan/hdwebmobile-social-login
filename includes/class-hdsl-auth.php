@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
  * Receives Google's Sign In button POST (`admin-post.php?action=hdsl_google_login`), verifies
  * it end-to-end, and is the ONLY place a session is ever created from a social login. Nothing
  * here trusts a claim before HDSL_JWT_Verifier has cryptographically checked it -- see that
- * class for the CVE-2026-8457 details.
+ * class for why.
  *
  * Account-linking policy (deliberately stricter than "log in whoever has this verified
  * email", which is itself a real, separate risk class beyond the literal CVE -- an email

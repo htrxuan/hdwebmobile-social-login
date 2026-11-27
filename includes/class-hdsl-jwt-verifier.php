@@ -7,12 +7,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Closes CVE-2026-8457 (CVSS 9.8) in a competing WooCommerce social-login plugin: its Apple
- * Sign In handler read the email out of the identity token and logged the visitor in as the
- * matching WordPress account WITHOUT verifying the token's signature against Apple's public
- * keys at all -- so anyone could hand-craft a token claiming to be an administrator's email
- * and be logged straight in. No existing account role or password was needed; the forged
- * claim alone was enough.
+ * Guards against identity-token forgery. The risk: a social-login handler that reads the
+ * email out of an identity token and logs the visitor in as the matching WordPress account
+ * WITHOUT verifying the token's signature against the provider's public keys -- anyone could
+ * hand-craft a token claiming to be an administrator's email and be logged straight in. No
+ * existing account role or password would be needed; the forged claim alone would be enough.
  *
  * This class is the one and only place a Google identity token's claims are ever trusted, and
  * it never trusts a single one of them until ALL of the following pass, in order:
